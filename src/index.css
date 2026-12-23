@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF6F0;
+  --color-cream-card: #FFFFFF;
+  --color-cream-soft: #F3ECE2;
+  --color-milktea: #B49B84;
+  --color-milktea-dark: #9D836C;
+  --color-cocoa: #3D3028;
+  --color-cocoa-muted: #78675B;
+  --color-onset: #B86B4B;
+  --color-rime: #4E7A74;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FAF6F0;
+    color: #3D3028;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(180, 155, 132, 0.45);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 14px rgba(180, 155, 132, 0);
+  }
+}
+
+.animate-mic-pulse {
+  animation: gentle-pulse 1.6s ease-in-out infinite;
+}

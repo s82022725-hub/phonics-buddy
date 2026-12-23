@@ -1,0 +1,303 @@
+{
+  "levels": [
+    {
+      "id": "level-1",
+      "title": "Level 1：短母音 CVC 入門",
+      "subtitle": "子音 + 短母音 + 子音，建立自然拼讀節奏",
+      "units": [
+        {
+          "id": "day-1",
+          "day": 1,
+          "title": "Day 1：Short a",
+          "focus": "-at / -an",
+          "description": "練習張大嘴的「蝴蝶音」/æ/，區分尾音 t 與 n。",
+          "comingSoon": false,
+          "words": [
+            {
+              "id": "l1-d1-cat",
+              "word": "cat",
+              "onset": "c",
+              "onsetSound": "/k/",
+              "rime": "at",
+              "rimeSound": "/æt/",
+              "ipa": "/kæt/",
+              "mouthTip": "嘴巴張大，舌尖抵住下排牙齒，嘴角向兩側微拉開，最後輕吐氣收尾 /t/。",
+              "confusables": {
+                "cut": "聽起來像 cut (/ʌ/)，嘴巴要再張大一些，嘴角往兩旁拉開，不是放鬆的「啊」。",
+                "cot": "聽起來像 cot (/ɑ/)，舌頭不要往後縮，嘴角稍微橫向拉開發出 /æ/。",
+                "kit": "聽起來像 kit (/ɪ/)，下巴要往下放低，嘴型開度比 /ɪ/ 大很多。",
+                "cap": "聽起來像 cap，字尾是舌尖輕彈上顎的 /t/，不是雙唇閉合的 /p/。"
+              }
+            },
+            {
+              "id": "l1-d1-bat",
+              "word": "bat",
+              "onset": "b",
+              "onsetSound": "/b/",
+              "rime": "at",
+              "rimeSound": "/æt/",
+              "ipa": "/bæt/",
+              "mouthTip": "雙唇輕閉爆破出有聲的 /b/，接著下巴放低張開說 /æt/。",
+              "confusables": {
+                "pat": "聽起來像 pat (/p/)，開頭 b 要讓聲帶震動，不要噴出太多氣。",
+                "but": "聽起來像 but (/ʌ/)，母音需要更飽滿地張大嘴型，發「蝴蝶音」/æ/。",
+                "bet": "聽起來像 bet (/ɛ/)，下巴再往下掉一點，嘴角拉開成 /æ/。",
+                "bad": "聽起來像 bad (/d/)，字尾 /t/ 是清音，輕輕吐氣即可，聲帶不要震動。"
+              }
+            },
+            {
+              "id": "l1-d1-fat",
+              "word": "fat",
+              "onset": "f",
+              "onsetSound": "/f/",
+              "rime": "at",
+              "rimeSound": "/æt/",
+              "ipa": "/fæt/",
+              "mouthTip": "上排牙齒輕咬下唇吹氣出 /f/，再立刻張大嘴接 /æt/。",
+              "confusables": {
+                "hat": "聽起來像 hat，開頭要先用上牙輕碰下唇吹氣發出 /f/。",
+                "vat": "聽起來像 vat (/v/)，開頭 f 只要吹氣、聲帶不要震動。",
+                "fit": "聽起來像 fit (/ɪ/)，嘴巴張大、下巴放低才能發出 /æ/。",
+                "fed": "聽起來像 fed (/ɛd/)，母音再張大一些，字尾是清脆的 /t/。"
+              }
+            },
+            {
+              "id": "l1-d1-man",
+              "word": "man",
+              "onset": "m",
+              "onsetSound": "/m/",
+              "rime": "an",
+              "rimeSound": "/æn/",
+              "ipa": "/mæn/",
+              "mouthTip": "雙唇閉合從鼻腔發出 /m/，張開嘴發 /æ/，最後舌尖頂住上顎收鼻音 /n/。",
+              "confusables": {
+                "men": "聽起來像 men (/ɛ/)，這是常見混淆！發 man 時下巴要明顯往下打開。",
+                "moon": "聽起來像 moon，母音不要圓唇，要橫向拉開嘴角發 /æ/。",
+                "mat": "聽起來像 mat，字尾要讓舌尖頂住上齒齦並從鼻腔送氣 /n/。",
+                "nan": "聽起來像 nan，開頭記得先雙唇閉合發出 /m/。"
+              }
+            },
+            {
+              "id": "l1-d1-pan",
+              "word": "pan",
+              "onset": "p",
+              "onsetSound": "/p/",
+              "rime": "an",
+              "rimeSound": "/æn/",
+              "ipa": "/pæn/",
+              "mouthTip": "雙唇閉緊後送氣爆破 /p/，接 /æ/ 再用舌尖頂上顎收尾 /n/。",
+              "confusables": {
+                "pen": "聽起來像 pen (/ɛ/)，請把下巴再放低、嘴張大一點，讓 /æ/ 更清楚。",
+                "ban": "聽起來像 ban (/b/)，開頭 p 需要明顯送氣（手放嘴前會有風）。",
+                "pat": "聽起來像 pat，字尾是持續的鼻音 /n/，不是短促吐氣的 /t/。",
+                "pin": "聽起來像 pin (/ɪ/)，嘴巴開度要大很多，別發成扁平的 /ɪ/。"
+              }
+            },
+            {
+              "id": "l1-d1-ran",
+              "word": "ran",
+              "onset": "r",
+              "onsetSound": "/r/",
+              "rime": "an",
+              "rimeSound": "/æn/",
+              "ipa": "/ræn/",
+              "mouthTip": "雙唇微圓、舌尖向後捲起但別碰上顎發 /r/，接著張口 /æ/ + 鼻音 /n/。",
+              "confusables": {
+                "lan": "聽起來像 l 開頭，發 r 時舌尖不要頂到上排牙齒後方。",
+                "run": "聽起來像 run (/ʌ/)，母音嘴型要往兩側張開成 /æ/，不要太放鬆。",
+                "ren": "聽起來像 ren (/ɛ/)，下巴再放低一點，發飽滿的 /æ/。",
+                "rat": "聽起來像 rat，字尾要用鼻音 /n/ 收尾，不要彈氣成 /t/。"
+              }
+            },
+            {
+              "id": "l1-d1-ban",
+              "word": "ban",
+              "onset": "b",
+              "onsetSound": "/b/",
+              "rime": "an",
+              "rimeSound": "/æn/",
+              "ipa": "/bæn/",
+              "mouthTip": "雙唇輕閉震動聲帶發 /b/，接大嘴 /æ/，最後舌尖頂上顎收鼻音 /n/。",
+              "confusables": {
+                "pan": "聽起來像 pan (/p/)，開頭 b 只要輕閉雙唇震動聲帶，不要大力噴氣。",
+                "ben": "聽起來像 Ben (/ɛ/)，發 ban 時嘴巴張開幅度要更大。",
+                "bun": "聽起來像 bun (/ʌ/)，把嘴角稍微拉開、下巴放低變成 /æ/。",
+                "bat": "聽起來像 bat，字尾是鼻音 /n/，舌尖貼住上顎留一點鼻腔共鳴。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "day-2",
+          "day": 2,
+          "title": "Day 2：Short e",
+          "focus": "-et / -en",
+          "description": "練習自然微笑、微開一指寬的短母音 /ɛ/。",
+          "comingSoon": false,
+          "words": [
+            {
+              "id": "l1-d2-pet",
+              "word": "pet",
+              "onset": "p",
+              "onsetSound": "/p/",
+              "rime": "et",
+              "ttsRime": "ett",
+              "rimeSound": "/ɛt/",
+              "ipa": "/pɛt/",
+              "mouthTip": "雙唇送氣爆破 /p/，嘴角微向兩側拉開約一指寬發 /ɛ/，輕吐 /t/ 收尾。",
+              "confusables": {
+                "pat": "聽起來像 pat (/æ/)，嘴巴不要張太開，微開一指寬即可。",
+                "bet": "聽起來像 bet (/b/)，開頭 p 要明顯送氣。",
+                "pit": "聽起來像 pit (/ɪ/)，嘴角不要太緊，下巴稍微放下來發 /ɛ/。",
+                "pot": "聽起來像 pot (/ɑ/)，嘴巴不要張成圓形，微微笑著發 /ɛ/。"
+              }
+            },
+            {
+              "id": "l1-d2-net",
+              "word": "net",
+              "onset": "n",
+              "onsetSound": "/n/",
+              "rime": "et",
+              "ttsRime": "ett",
+              "rimeSound": "/ɛt/",
+              "ipa": "/nɛt/",
+              "mouthTip": "舌尖頂住上齒齦先發鼻音 /n/，放下舌尖接微開的 /ɛ/ 與輕音 /t/。",
+              "confusables": {
+                "let": "聽起來像 let (/l/)，開頭 n 要有明顯的鼻音共鳴。",
+                "nat": "聽起來像 nat (/æ/)，嘴型小一點，保留一指寬的開度就好。",
+                "nit": "聽起來像 nit (/ɪ/)，下巴稍微放鬆往下放一點發出 /ɛ/。",
+                "nut": "聽起來像 nut (/ʌ/)，嘴角微往兩旁拉開，不要太像「阿」。"
+              }
+            },
+            {
+              "id": "l1-d2-wet",
+              "word": "wet",
+              "onset": "w",
+              "onsetSound": "/w/",
+              "rime": "et",
+              "ttsRime": "ett",
+              "rimeSound": "/ɛt/",
+              "ipa": "/wɛt/",
+              "mouthTip": "雙唇先嘟圓成小口發 /w/，迅速滑開成微微笑的 /ɛ/，最後輕吐 /t/。",
+              "confusables": {
+                "vet": "聽起來像 vet (/v/)，開頭 w 不要咬下唇，只要嘟嘴向前吹出滑音。",
+                "wait": "聽起來像 wait (/eɪ/)，母音保持短促單純的 /ɛ/，不要滑成雙母音。",
+                "wat": "聽起來像 wat (/æ/)，嘴型不要張那麼大，自然微開即可。",
+                "wit": "聽起來像 wit (/ɪ/)，嘟嘴滑開後下巴微降，發標準短音 /ɛ/。"
+              }
+            },
+            {
+              "id": "l1-d2-pen",
+              "word": "pen",
+              "onset": "p",
+              "onsetSound": "/p/",
+              "rime": "en",
+              "rimeSound": "/ɛn/",
+              "ipa": "/pɛn/",
+              "mouthTip": "雙唇送氣 /p/，接微開一指的 /ɛ/，最後舌尖頂上齒齦收鼻音 /n/。",
+              "confusables": {
+                "pan": "聽起來像 pan (/æ/)，這是常見混淆！發 pen 時下巴不要掉太低。",
+                "pin": "聽起來像 pin (/ɪ/)，嘴型不要太扁太緊，稍微打開一指寬。",
+                "ben": "聽起來像 Ben (/b/)，開頭 p 需要明顯送出一口氣。",
+                "pain": "聽起來像 pain (/eɪ/)，母音要短促乾淨，不要拖長滑音。"
+              }
+            },
+            {
+              "id": "l1-d2-ten",
+              "word": "ten",
+              "onset": "t",
+              "onsetSound": "/t/",
+              "rime": "en",
+              "rimeSound": "/ɛn/",
+              "ipa": "/tɛn/",
+              "mouthTip": "舌尖輕彈上齒齦送氣發 /t/，接著微開 /ɛ/，最後舌尖再頂回上顎發 /n/。",
+              "confusables": {
+                "tan": "聽起來像 tan (/æ/)，嘴型收小一點，發微微笑的 /ɛ/。",
+                "tin": "聽起來像 tin (/ɪ/)，下巴稍微放低一點，讓母音更飽滿。",
+                "den": "聽起來像 den (/d/)，開頭 t 需要清楚送氣。",
+                "ton": "聽起來像 ton (/ʌ/)，嘴角微向兩側拉開，發 /ɛ/ 而不是「阿」。"
+              }
+            },
+            {
+              "id": "l1-d2-hen",
+              "word": "hen",
+              "onset": "h",
+              "onsetSound": "/h/",
+              "rime": "en",
+              "rimeSound": "/ɛn/",
+              "ipa": "/hɛn/",
+              "mouthTip": "喉嚨輕輕哈氣出 /h/，直接帶出微開 /ɛ/，最後舌尖頂上顎收鼻音 /n/。",
+              "confusables": {
+                "hand": "聽起來像 hand (/æ/)，母音嘴型小一點，且字尾只有 /n/ 沒有 /d/。",
+                "hat": "聽起來像 hat，母音要收小成 /ɛ/，字尾是鼻音 /n/。",
+                "hem": "聽起來像 hem (/m/)，字尾不要閉雙唇，要用舌尖頂上顎發 /n/。",
+                "en": "開頭記得先輕輕「哈」出一口氣 /h/，再接母音。"
+              }
+            },
+            {
+              "id": "l1-d2-men",
+              "word": "men",
+              "onset": "m",
+              "onsetSound": "/m/",
+              "rime": "en",
+              "rimeSound": "/ɛn/",
+              "ipa": "/mɛn/",
+              "mouthTip": "雙唇閉合發鼻音 /m/，張開約一指寬發 /ɛ/，最後舌尖頂上顎收 /n/。",
+              "confusables": {
+                "man": "聽起來像 man (/æ/)，這是超常見混淆！發 men 時嘴巴不要張太開。",
+                "min": "聽起來像 min (/ɪ/)，下巴稍微放鬆往下放一點發出 /ɛ/。",
+                "met": "聽起來像 met，字尾是鼻音 /n/，不要彈氣收成 /t/。",
+                "main": "聽起來像 main (/eɪ/)，母音維持短促的 /ɛ/ 即可，不要拉長。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "day-3",
+          "day": 3,
+          "title": "Day 3：Short i",
+          "focus": "-it / -in",
+          "description": "短促放鬆的 /ɪ/ 音組。",
+          "comingSoon": true,
+          "words": []
+        },
+        {
+          "id": "day-4",
+          "day": 4,
+          "title": "Day 4：Short o",
+          "focus": "-ot / -op",
+          "description": "圓潤開闊的 /ɑ/ 音組。",
+          "comingSoon": true,
+          "words": []
+        },
+        {
+          "id": "day-5",
+          "day": 5,
+          "title": "Day 5：Short u",
+          "focus": "-ut / -un",
+          "description": "自然放鬆的 /ʌ/ 音組。",
+          "comingSoon": true,
+          "words": []
+        },
+        {
+          "id": "day-6",
+          "day": 6,
+          "title": "Day 6：最小對立組",
+          "focus": "a / e / i 辨音",
+          "description": "高頻易混淆母音對比訓練。",
+          "comingSoon": true,
+          "words": []
+        },
+        {
+          "id": "day-7",
+          "day": 7,
+          "title": "Day 7：綜合挑戰",
+          "focus": "Level 1 總複習",
+          "description": "混合全部短母音 CVC 單字挑戰。",
+          "comingSoon": true,
+          "words": []
+        }
+      ]
+    }
+  ]
+}
