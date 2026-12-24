@@ -90,7 +90,7 @@ function playPreRecordedAudio(url, seqId) {
 
     const timeoutId = setTimeout(() => {
       finish({ played: false, reason: 'timeout' });
-    }, 5000);
+    }, 2000);
 
     audio.onended = () => {
       finish({ played: true });
@@ -165,7 +165,7 @@ function speakWithTTS(text, rate, seqId, label) {
     const timeoutId = setTimeout(() => {
       console.warn(`[PhonicsAudio] ${label}: TTS timeout fallback triggered`);
       finish({ spoken: false, reason: 'timeout' });
-    }, 5000);
+    }, 3000);
 
     utterance.onend = () => {
       finish({ spoken: true });
@@ -198,6 +198,17 @@ export async function playSlowBreakdown({
 }) {
   const cancelledTTS = stopAllAudio();
   const seqId = currentSequenceId;
+
+  // 在同步點擊手勢內先解鎖 mobile Safari / 手機瀏覽器的 speechSynthesis，避免播完 onset 後被擋
+  if (!cancelledTTS && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      const unlock = new SpeechSynthesisUtterance('');
+      unlock.volume = 0;
+      window.speechSynthesis.speak(unlock);
+    } catch {
+      // ignore
+    }
+  }
 
   // 僅在真的有中斷舊 TTS 時才延遲 50ms；閒置時直接同步進入 play() 保留使用者手勢
   if (cancelledTTS) {
