@@ -308,6 +308,7 @@ export function createSpeechController() {
 
     let resultDelivered = false;
     let errorDelivered = false;
+    let stopTimeoutTriggered = false;
 
     const finishToIdle = () => {
       if (sessionId !== activeSessionId) return;
@@ -377,8 +378,8 @@ export function createSpeechController() {
       const errCode = event.error;
       logEvent(sessionId, 'error', errCode);
 
-      // 主動取消的 aborted 不顯示錯誤
-      if (errCode === 'aborted' && userInitiatedAbort) {
+      // 主動取消或 10 秒超時觸發 stop() 導致的 aborted 不顯示「語音辨識已中斷」
+      if (errCode === 'aborted' && (userInitiatedAbort || stopTimeoutTriggered)) {
         return;
       }
 
@@ -401,12 +402,14 @@ export function createSpeechController() {
       }
     };
 
-    // 超時保護：5 秒後 stop() 保留已收到的聲音；再過 2 秒仍無 onend 則強制 abort() 重置為 idle
+    // 超時保護：10 秒後 stop() 保留已收到的聲音（實機 iOS/Android 自然語音流程約需 5~6 秒）；
+    // 再過 2 秒仍無 onend 則強制 abort() 重置為 idle
     stopTimeoutId = setTimeout(() => {
       if (sessionId !== activeSessionId) return;
       if (state !== 'starting' && state !== 'listening') return;
 
-      logEvent(sessionId, 'timeout_5s_stop');
+      logEvent(sessionId, 'timeout_10s_stop');
+      stopTimeoutTriggered = true;
       setState('stopping');
       try {
         rec.stop();
@@ -429,7 +432,7 @@ export function createSpeechController() {
           });
         }
       }, 2000);
-    }, 5000);
+    }, 10000);
 
     try {
       logEvent(sessionId, 'calling_start');

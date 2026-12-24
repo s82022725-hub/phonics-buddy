@@ -223,7 +223,7 @@ export default function PhonicsCard({
 
   const getMicStatusLabel = (modeLabel) => {
     if (speechState === 'starting') return '正在啟動麥克風…';
-    if (speechState === 'listening') return '收音中（最多 5 秒，點擊可停止）';
+    if (speechState === 'listening') return '收音中（點擊可停止）';
     if (speechState === 'stopping') return '正在結束辨識…';
     return modeLabel;
   };
