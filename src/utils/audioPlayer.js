@@ -1,14 +1,24 @@
 /**
  * 音訊播放模組（穩定性強化版）
  * 播放順序：onset (預錄音檔) -> 停 300ms -> rime (TTS) -> 停 300ms -> 完整單字 (TTS)
- * - onset 優先播放 public/audio/onsets/<onset>.mp3；缺檔時保留視覺高亮並通知 UI 提示「缺少音檔」，不使用 TTS 唸單一字母。
- * - rime 與完整單字使用 Web Speech Synthesis（en-US, rate=0.75，不傳音標）。
- * - 透過 sequenceId 確保連點時舊流程立即中止且不會覆蓋新流程的高亮狀態。
+ * - 僅在 speechSynthesis 確實正在播放/排隊時才呼叫 cancel() 並等待 50ms，避免閒置時破壞同步點擊手勢。
+ * - 預先快取 voices 並在 speak() 前檢查 paused 狀態，避免首次點擊無聲。
  */
 
 let currentSequenceId = 0;
 let activeAudioElement = null;
 let activeUtterance = null; // 保留參照，避免瀏覽器 GC 回收導致 onend 未觸發
+let cachedVoices = [];
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  const refreshVoices = () => {
+    cachedVoices = window.speechSynthesis.getVoices() || [];
+  };
+  refreshVoices();
+  if (typeof window.speechSynthesis.addEventListener === 'function') {
+    window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+  }
+}
 
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -20,9 +30,11 @@ function isCancelled(seqId) {
 
 /**
  * 停止所有進行中的音訊與語音合成流程
+ * 回傳 boolean：是否確實中斷了正在播放的 speechSynthesis
  */
 export function stopAllAudio() {
   currentSequenceId += 1;
+  let cancelledTTS = false;
 
   if (activeAudioElement) {
     try {
@@ -39,13 +51,17 @@ export function stopAllAudio() {
   activeUtterance = null;
 
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      cancelledTTS = true;
+      window.speechSynthesis.cancel();
+    }
   }
+
+  return cancelledTTS;
 }
 
 /**
- * 嘗試播放預錄音檔（直接建立 Audio 並 play，避免事前 await fetch 破壞 iOS Safari 使用者手勢鏈）
- * 回傳 Promise<{ played: boolean, reason?: string }>
+ * 嘗試播放預錄音檔
  */
 function playPreRecordedAudio(url, seqId) {
   return new Promise((resolve) => {
@@ -54,7 +70,9 @@ function playPreRecordedAudio(url, seqId) {
       return;
     }
 
-    const audio = new Audio(url);
+    const audio = new Audio();
+    audio.preload = 'auto';
+    audio.src = url;
     activeAudioElement = audio;
     let settled = false;
 
@@ -70,7 +88,6 @@ function playPreRecordedAudio(url, seqId) {
       resolve(result);
     };
 
-    // 逾時保護，避免音檔載入卡住
     const timeoutId = setTimeout(() => {
       finish({ played: false, reason: 'timeout' });
     }, 5000);
@@ -86,11 +103,13 @@ function playPreRecordedAudio(url, seqId) {
     try {
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
+        playPromise.catch((err) => {
+          console.warn('[PhonicsAudio] audio.play() rejected:', err?.name || err);
           finish({ played: false, reason: 'play_rejected' });
         });
       }
-    } catch {
+    } catch (err) {
+      console.warn('[PhonicsAudio] audio.play() threw:', err);
       finish({ played: false, reason: 'play_threw' });
     }
   });
@@ -98,8 +117,6 @@ function playPreRecordedAudio(url, seqId) {
 
 /**
  * 使用 Web Speech Synthesis 播放英文（en-US）
- * - 保留 utterance 參照避免被 GC
- * - 處理 onend / onerror 與逾時保護，避免 Promise 卡住
  */
 function speakWithTTS(text, rate, seqId, label) {
   return new Promise((resolve) => {
@@ -113,13 +130,18 @@ function speakWithTTS(text, rate, seqId, label) {
       return;
     }
 
+    // Chrome/Windows 偶爾會卡在 paused 狀態，speak 前先確保 resume
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+
     const utterance = new SpeechSynthesisUtterance(text);
     activeUtterance = utterance;
     utterance.lang = 'en-US';
     utterance.rate = rate;
     utterance.pitch = 1.0;
 
-    const voices = window.speechSynthesis.getVoices();
+    const voices = cachedVoices.length > 0 ? cachedVoices : window.speechSynthesis.getVoices();
     const enUsVoice =
       voices.find((v) => v.lang === 'en-US') ||
       voices.find((v) => v.lang.startsWith('en'));
@@ -140,7 +162,6 @@ function speakWithTTS(text, rate, seqId, label) {
       resolve(result);
     };
 
-    // 逾時保護（避免某些瀏覽器 onend 未觸發造成流程卡死）
     const timeoutId = setTimeout(() => {
       console.warn(`[PhonicsAudio] ${label}: TTS timeout fallback triggered`);
       finish({ spoken: false, reason: 'timeout' });
@@ -175,13 +196,14 @@ export async function playSlowBreakdown({
   onStageChange,
   onMissingOnset,
 }) {
-  // 只在開始新流程時 cancel()
-  stopAllAudio();
+  const cancelledTTS = stopAllAudio();
   const seqId = currentSequenceId;
 
-  // 若剛 cancel() 過 speechSynthesis，短暫讓出 50ms 避免 Chrome/Edge 吞掉後續 speak()
-  await wait(50);
-  if (isCancelled(seqId)) return;
+  // 僅在真的有中斷舊 TTS 時才延遲 50ms；閒置時直接同步進入 play() 保留使用者手勢
+  if (cancelledTTS) {
+    await wait(50);
+    if (isCancelled(seqId)) return;
+  }
 
   // 1. Onset 階段
   const onsetUrl = `/audio/onsets/${onset.toLowerCase()}.mp3`;
@@ -197,7 +219,6 @@ export async function playSlowBreakdown({
   if (!onsetResult.played) {
     console.log(`[PhonicsAudio] onset missing (${onsetResult.reason}): "${onset}" -> keeping visual highlight`);
     onMissingOnset?.(onset);
-    // 缺檔時保留視覺高亮，不呼叫 TTS 唸單一字母
     await wait(350);
     if (isCancelled(seqId)) return;
   }
@@ -207,7 +228,7 @@ export async function playSlowBreakdown({
   await wait(300);
   if (isCancelled(seqId)) return;
 
-  // 2. Rime 階段（使用 Web Speech Synthesis, en-US, rate=0.75）
+  // 2. Rime 階段（Web Speech Synthesis, en-US, rate=0.75）
   const spokenRime = ttsRime || rime;
   console.log(`[PhonicsAudio] rime start: "${spokenRime}" (from rime "${rime}")`);
   onStageChange?.('rime');
@@ -223,7 +244,7 @@ export async function playSlowBreakdown({
   await wait(300);
   if (isCancelled(seqId)) return;
 
-  // 3. 完整單字階段（使用 Web Speech Synthesis, en-US, rate=0.75）
+  // 3. 完整單字階段（Web Speech Synthesis, en-US, rate=0.75）
   console.log(`[PhonicsAudio] word start: "${word}"`);
   onStageChange?.('word');
 
@@ -241,11 +262,13 @@ export async function playSlowBreakdown({
  * 正常連讀：正常語速（rate=1.0）唸出完整單字
  */
 export async function playNormalWord({ word, onStageChange }) {
-  stopAllAudio();
+  const cancelledTTS = stopAllAudio();
   const seqId = currentSequenceId;
 
-  await wait(50);
-  if (isCancelled(seqId)) return;
+  if (cancelledTTS) {
+    await wait(50);
+    if (isCancelled(seqId)) return;
+  }
 
   console.log(`[PhonicsAudio] normal word start: "${word}"`);
   onStageChange?.('word');

@@ -136,6 +136,18 @@ export default function App() {
             )}
           </>
         )}
+
+        <footer className="mt-8 pt-4 border-t border-[#EDE5D9] text-center text-[11px] text-[#9A897B]">
+          Phonics sounds:{' '}
+          <a
+            href="https://phonicademy.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-[#3D3028]"
+          >
+            Phonicademy (phonicademy.com)
+          </a>
+        </footer>
       </main>
 
       {/* 底部極簡導覽列 */}

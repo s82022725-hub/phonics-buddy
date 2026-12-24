@@ -1,36 +1,62 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Play, CheckCircle2, ArrowLeft, Volume2 } from 'lucide-react';
 
 const ONSET_ITEMS = [
-  { letter: 'b', ipa: '/b/', words: ['bat', 'ban'], duration: '0.515s', size: '9,239 B', isPlaceholder: false, source: 'Wikimedia Commons · Peter Isotalo (CC BY-SA 3.0)' },
-  { letter: 'c', ipa: '/k/', words: ['cat'], duration: '0.210s', size: '4,641 B', isPlaceholder: false, source: 'Wikimedia Commons · Peter Isotalo (CC BY-SA 3.0)' },
-  { letter: 'f', ipa: '/f/', words: ['fat'], duration: '0.166s', size: '3,805 B', isPlaceholder: false, source: 'Wikimedia Commons · Peter Isotalo (CC BY-SA 3.0)' },
-  { letter: 'h', ipa: '/h/', words: ['hen'], duration: '0.301s', size: '5,895 B', isPlaceholder: false, source: 'Wikimedia Commons · Peter Isotalo (CC BY-SA 3.0)' },
-  { letter: 'm', ipa: '/m/', words: ['man', 'men'], duration: '0.670s', size: '11,746 B', isPlaceholder: false, source: 'Wikimedia Commons · Peter Isotalo (CC BY-SA 3.0)' },
-  { letter: 'n', ipa: '/n/', words: ['net'], duration: '0.554s', size: '10,075 B', isPlaceholder: false, source: 'Wikimedia Commons · Peter Isotalo (CC BY-SA 3.0)' },
-  { letter: 'p', ipa: '/p/', words: ['pan', 'pet', 'pen'], duration: '0.239s', size: '5,059 B', isPlaceholder: false, source: 'Wikimedia Commons · Peter Isotalo (CC BY-SA 3.0)' },
-  { letter: 'r', ipa: '/r/', words: ['ran'], duration: '0.551s', size: '10,075 B', isPlaceholder: false, source: 'Wikimedia Commons · Erutuon (CC BY-SA 3.0)' },
-  { letter: 't', ipa: '/t/', words: ['ten'], duration: '0.178s', size: '3,805 B', isPlaceholder: false, source: 'Wikimedia Commons · Peter Isotalo (CC BY-SA 3.0)' },
-  { letter: 'w', ipa: '/w/', words: ['wet'], duration: '0.321s', size: '6,313 B', isPlaceholder: false, source: 'Wikimedia Commons · Peter Isotalo (CC BY-SA 3.0)' },
+  { letter: 'b', ipa: '/b/', words: ['bat', 'ban'], duration: '0.073s', size: '2,189 B', source: 'Phonicademy (phonicademy.com)' },
+  { letter: 'c', ipa: '/k/', words: ['cat'], duration: '0.187s', size: '4,279 B', source: 'Phonicademy (phonicademy.com)' },
+  { letter: 'f', ipa: '/f/', words: ['fat'], duration: '0.846s', size: '14,728 B', source: 'Phonicademy (phonicademy.com)' },
+  { letter: 'h', ipa: '/h/', words: ['hen'], duration: '0.307s', size: '5,951 B', source: 'Phonicademy (phonicademy.com)' },
+  { letter: 'm', ipa: '/m/', words: ['man', 'men'], duration: '0.577s', size: '10,493 B', source: 'Phonicademy (phonicademy.com)' },
+  { letter: 'n', ipa: '/n/', words: ['net'], duration: '0.896s', size: '15,508 B', source: 'Phonicademy (phonicademy.com)' },
+  { letter: 'p', ipa: '/p/', words: ['pan', 'pet', 'pen'], duration: '0.127s', size: '3,025 B', source: 'Phonicademy (phonicademy.com)' },
+  { letter: 'r', ipa: '/r/', words: ['ran'], duration: '0.840s', size: '14,672 B', source: 'Phonicademy (phonicademy.com)' },
+  { letter: 't', ipa: '/t/', words: ['ten'], duration: '0.190s', size: '4,279 B', source: 'Phonicademy (phonicademy.com)' },
+  { letter: 'w', ipa: '/w/', words: ['wet'], duration: '0.137s', size: '3,443 B', source: 'Phonicademy (phonicademy.com)' },
 ];
 
 export default function AudioAuditionPage({ onBack }) {
   const [playingLetter, setPlayingLetter] = useState(null);
   const [playStatus, setPlayStatus] = useState({});
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.onended = null;
+        audioRef.current.onerror = null;
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
 
   const handlePlay = (letter) => {
+    if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+
     const url = `/audio/onsets/${letter}.mp3`;
     setPlayingLetter(letter);
-    const audio = new Audio(url);
+    const audio = new Audio();
+    audio.preload = 'auto';
+    audio.src = url;
+    audioRef.current = audio;
+
     audio.onended = () => {
+      if (audioRef.current === audio) audioRef.current = null;
       setPlayingLetter(null);
       setPlayStatus((prev) => ({ ...prev, [letter]: 'played' }));
     };
     audio.onerror = () => {
+      if (audioRef.current === audio) audioRef.current = null;
       setPlayingLetter(null);
       setPlayStatus((prev) => ({ ...prev, [letter]: 'error' }));
     };
     audio.play().catch(() => {
+      if (audioRef.current === audio) audioRef.current = null;
       setPlayingLetter(null);
       setPlayStatus((prev) => ({ ...prev, [letter]: 'error' }));
     });
@@ -53,7 +79,7 @@ export default function AudioAuditionPage({ onBack }) {
       </div>
 
       <div className="bg-white rounded-3xl border border-[#EBE3D7] p-4 text-xs text-[#78675B] leading-relaxed">
-        以下 10 個子音音檔皆已處理完成（真人錄音、非暫代）。請逐一點擊「試聽」確認實際發音是否自然、清楚。
+        已更換為 Phonicademy 音檔（已移除重複次數並裁除頭尾靜音）。請逐一點擊「試聽」確認發音是否符合預期。
       </div>
 
       <div className="flex flex-col gap-2.5">
@@ -83,8 +109,6 @@ export default function AudioAuditionPage({ onBack }) {
                       <CheckCircle2 className="w-3 h-3" />
                       {item.duration} · {item.size}
                     </span>
-                    <span>·</span>
-                    <span>{item.isPlaceholder ? '暫代' : '真人'}</span>
                   </div>
                   <p className="text-[10px] text-[#9A897B] truncate mt-0.5">{item.source}</p>
                 </div>

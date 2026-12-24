@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .env*
+audio-source/
 
 # Editor directories and files
 .vscode/*
