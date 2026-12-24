@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mic & SpeechRecognition 獨立測試頁</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #FAF6F0;
+        color: #3D3028;
+        margin: 0;
+        padding: 20px;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 560px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #EBE3D7;
+        border-radius: 16px;
+        padding: 16px;
+      }
+      button {
+        width: 100%;
+        padding: 16px;
+        font-size: 16px;
+        font-weight: 700;
+        border: none;
+        border-radius: 14px;
+        background: #B49B84;
+        color: #3D3028;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 12px;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      .err {
+        color: #B86B4B;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1 style="font-size: 18px; margin: 0;">SpeechRecognition 獨立測試（無錄音 / 無 React）</h1>
+
+      <div class="card">
+        <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">瀏覽器環境資訊</div>
+        <pre id="env"></pre>
+      </div>
+
+      <button id="startBtn" type="button">點一下開始語音辨識（en-US）</button>
+
+      <div class="card">
+        <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">事件與錯誤紀錄</div>
+        <pre id="log">尚未開始</pre>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var envEl = document.getElementById('env');
+        var logEl = document.getElementById('log');
+        var btn = document.getElementById('startBtn');
+
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        var srName = window.SpeechRecognition
+          ? 'window.SpeechRecognition'
+          : window.webkitSpeechRecognition
+          ? 'window.webkitSpeechRecognition'
+          : '不支援';
+
+        envEl.textContent = [
+          'API: ' + srName,
+          'isSecureContext: ' + window.isSecureContext,
+          'protocol: ' + window.location.protocol,
+          'userAgent: ' + navigator.userAgent,
+        ].join('\n');
+
+        var lines = [];
+        var t0 = 0;
+
+        function log(msg) {
+          var elapsed = t0 ? Math.round(performance.now() - t0) : 0;
+          lines.push('[' + elapsed + 'ms] ' + msg);
+          logEl.textContent = lines.join('\n');
+        }
+
+        btn.addEventListener('click', function () {
+          if (!SR) {
+            lines = ['此瀏覽器不支援 SpeechRecognition / webkitSpeechRecognition'];
+            logEl.textContent = lines.join('\n');
+            return;
+          }
+
+          lines = [];
+          t0 = performance.now();
+          btn.disabled = true;
+          log('click -> 建立 SpeechRecognition (lang=en-US)');
+
+          var rec = new SR();
+          rec.lang = 'en-US';
+          rec.interimResults = false;
+          rec.maxAlternatives = 3;
+
+          rec.onstart = function () {
+            log('event: start');
+          };
+          rec.onaudiostart = function () {
+            log('event: audiostart');
+          };
+          rec.onsoundstart = function () {
+            log('event: soundstart');
+          };
+          rec.onspeechstart = function () {
+            log('event: speechstart');
+          };
+          rec.onspeechend = function () {
+            log('event: speechend');
+          };
+          rec.onaudioend = function () {
+            log('event: audioend');
+          };
+          rec.onresult = function (e) {
+            var list = [];
+            if (e.results && e.results[0]) {
+              for (var i = 0; i < e.results[0].length; i++) {
+                list.push('"' + e.results[0][i].transcript + '" (conf=' + e.results[0][i].confidence + ')');
+              }
+            }
+            log('event: result -> ' + (list.join(', ') || '(empty)'));
+          };
+          rec.onerror = function (e) {
+            log('event: error -> error="' + e.error + '", message="' + (e.message || '') + '"');
+          };
+          rec.onend = function () {
+            log('event: end');
+            btn.disabled = false;
+          };
+
+          try {
+            log('calling rec.start() synchronously');
+            rec.start();
+          } catch (err) {
+            log('rec.start() threw: ' + (err && err.message ? err.message : String(err)));
+            btn.disabled = false;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
